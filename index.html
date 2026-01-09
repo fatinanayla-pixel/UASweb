@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>DonasiPeduli</title>
+<name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f3f7f5;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    padding: 20px 10px;
+    text-align: center;
+    border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo img {
+    height: 48px;
+    margin-bottom: 15px;
+}
+
+.logo h1 {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+/* NAV */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+nav ul li a:hover {
+    border-bottom: 2px solid white;
+    padding-bottom: 5px; 
+}
+
+/* MAIN WRAPPER */
+main {
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* CARD PUTIH */
+section {
+    width: 100%;
+    max-width: 900px;
+    background: white;
+    padding: 15px 20px;
+    margin: -40px auto 0;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    display: none;
+}
+
+section.active {
+    display: block;
+}
+
+/* JUDUL */
+section h2 {
+    font-size: 24px;
+    color: #1e8449;
+    margin-bottom: 20px;
+}
+
+/* PARAGRAF */
+section p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+}
+
+/* LIST LANGKAH */
+.steps {
+    list-style: none;
+    padding: 0;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.steps li {
+    background: #f3f7f5;
+    margin-bottom: 12px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #333;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+}
+
+/* FORM */
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1e8449;
+}
+
+.error {
+    color: red;
+    margin-top: 10px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px auto;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+}
+
+table th {
+    background-color: #e9f7ef;
+}
+
+/* FOOTER */
+footer {
+    background-color: #1e8449;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin: -40px auto 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    section {
+        padding: 30px 25px;
+    }
+
+    .logo h1 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+    <img src="https://cdn-icons-png.flaticon.com/512/929/929426.png">
+    <h1>DonasiPeduli</h1>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#" onclick="showPage('beranda')">Beranda</a></li>
+            <li><a href="#" onclick="showPage('donasi')">Donasi</a></li>
+            <li><a href="#" onclick="showPage('transaksi')">Transaksi</a></li>
+            <li><a href="#" onclick="showPage('profil')">Profil</a></li>
+            <li><a href="#" onclick="showPage('login')">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+<!-- BERANDA -->
+<section id="beranda" class="active">
+    <h2>Selamat Datang di DonasiPeduli</h2>
+    <p>
+        DonasiPeduli adalah aplikasi donasi sederhana untuk mencatat dan
+        mengelola transaksi donasi secara transparan.
+    </p>
+
+    <ol class="steps">
+        <li>Login ke aplikasi</li>
+        <li>Isi form donasi</li>
+        <li>Data masuk ke transaksi</li>
+        <li>Transaksi tersimpan rapi</li>
+    </ol>
+</section>
+
+<!-- DONASI -->
+<section id="donasi">
+    <h2>Form Donasi</h2>
+
+    <form id="formDonasi">
+        <input type="text" id="nama" placeholder="Nama Donatur">
+        <input type="number" id="jumlah" placeholder="Jumlah Donasi (Rp)">
+        <select id="kategori">
+            <option value="">Pilih Kategori Donasi</option>
+            <option>Bencana Alam</option>
+            <option>Pendidikan</option>
+            <option>Kesehatan</option>
+            <option>Sosial</option>
+        </select>
+        <button type="submit">Simpan Donasi</button>
+        <div class="error" id="error"></div>
+    </form>
+</section>
+
+<!-- TRANSAKSI -->
+<section id="transaksi">
+    <h2>Transaksi Donasi</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nama Donatur</th>
+                <th>Jumlah Donasi</th>
+                <th>Kategori</th>
+            </tr>
+        </thead>
+        <tbody id="dataTransaksi"></tbody>
+    </table>
+</section>
+
+<!-- PROFIL -->
+<section id="profil">
+    <h2>Tentang Aplikasi</h2>
+    <p>
+        DonasiPeduli merupakan aplikasi web sederhana berbasis HTML,
+        CSS, dan JavaScript untuk mencatat transaksi donasi dengan
+        tampilan yang elegan dan responsif.
+    </p>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+    <h2>Login</h2>
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+    <button>Login</button>
+</section>
+
+</main>
+
+<footer>
+    © 2026 DonasiPeduli |🤍 Berbagi Kebaikan 🤍
+</footer>
+
+<script>
+function showPage(id) {
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+document.getElementById("formDonasi").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let nama = document.getElementById("nama").value;
+    let jumlah = document.getElementById("jumlah").value;
+    let kategori = document.getElementById("kategori").value;
+    let error = document.getElementById("error");
+
+    if (nama === "" || jumlah === "" || kategori === "") {
+        error.textContent = "Semua data donasi wajib diisi!";
+        return;
+    }
+
+    error.textContent = "";
+
+    document.getElementById("dataTransaksi").innerHTML += `
+        <tr>
+            <td>${nama}</td>
+            <td>Rp ${jumlah}</td>
+            <td>${kategori}</td>
+        </tr>
+    `;
+
+    document.getElementById("formDonasi").reset();
+    showPage('transaksi');
+});
+</script>
+
+</body>
+</html>
